@@ -1,23 +1,23 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        List<List<Integer>> resu=new ArrayList<>();
+        List<List<Integer>> res=new ArrayList<>();
         Arrays.sort(nums);
-        for (int i=0;i<nums.length-2;i++){
-        if(i>0 && nums[i]==nums[i-1]){
+    
+        for (int i=0;i<nums.length;i++){
+            if(i>0 && nums[i]==nums[i-1]){
                 continue;
             }
+            
             int a=i+1;
             int b=nums.length-1;
-
             while(a<b){
-                int sum=nums[i]+nums[a]+nums[b];
+                int sum=nums[a]+nums[i]+nums[b];
                 if(sum==0){
-                    resu.add(Arrays.asList(nums[i],nums[a],nums[b]));
+                    res.add(Arrays.asList(nums[a],nums[i],nums[b]));
                 
                 a++;
                 b--;
                 
-
             
             while(a<b && nums[a]==nums[a-1]){
                 a++;
@@ -26,15 +26,20 @@ class Solution {
                 b--;
             }
                 }
-        else if(sum<0){
+            
+            else if(sum<0){
                 a++;
-
             }
-        else{
+            
+            else{
                 b--;
+            
+            
             }
         }
         }
-        return resu;
-        }
-}
+        
+        return res;
+        
+    }
+    }
