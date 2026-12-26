@@ -1,22 +1,17 @@
-
 class Solution {
     public int climbStairs(int n) {
-
-        if (n <= 2) {
+        int one=1;
+        int two=2;
+        if(n<=2){
             return n;
         }
-
-        int a = 1;
-        int b = 2;
-
-        for (int i = 3; i <= n; i++) {
-
-            int c = a + b;
-
-            a = b;
-            b = c;
+        
+        for(int i=3;i<=n;i++){
+            int sum=one+two;
+            one=two;
+            two=sum;
         }
-
-        return b;
+        return two;
+        
     }
 }
